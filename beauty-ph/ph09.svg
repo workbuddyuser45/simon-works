@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="400" height="600" viewBox="0 0 400 600">
-<defs><pattern id="d" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="2.6" fill="rgba(255,255,255,.65)"/></pattern></defs>
-<rect width="400" height="600" fill="#F5D915"/>
-<rect width="400" height="600" fill="url(#d)"/>
-<text x="200" y="305" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="100" fill="#1C1B18" opacity=".5">09</text>
-<text x="200" y="355" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" letter-spacing="6" fill="#1C1B18" opacity=".5">PLACEHOLDER</text>
-</svg>
