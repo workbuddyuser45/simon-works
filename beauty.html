@@ -349,6 +349,57 @@
   </div>
 </div>
 
+<!-- 第二行照片横幅：结构与交互和第一行完全一致；当前为占位图，待替换 -->
+<div class="strip" aria-label="照片横幅 第二行">
+  <div class="strip-track">
+
+    <!-- 第一组（下面第二组是它的复制，用来无缝循环）。占位图，换真图时两组都要换 -->
+    <div class="shot s1"><img loading="lazy" src="beauty-ph/ph01.svg" alt=""></div>
+    <div class="shot s2"><img loading="lazy" src="beauty-ph/ph02.svg" alt=""></div>
+    <div class="shot s3"><img loading="lazy" src="beauty-ph/ph03.svg" alt=""></div>
+    <div class="shot s4"><img loading="lazy" src="beauty-ph/ph04.svg" alt=""></div>
+    <div class="shot s5"><img loading="lazy" src="beauty-ph/ph05.svg" alt=""></div>
+    <div class="shot s6"><img loading="lazy" src="beauty-ph/ph06.svg" alt=""></div>
+    <div class="shot s1"><img loading="lazy" src="beauty-ph/ph07.svg" alt=""></div>
+    <div class="shot s2"><img loading="lazy" src="beauty-ph/ph08.svg" alt=""></div>
+    <div class="shot s3"><img loading="lazy" src="beauty-ph/ph09.svg" alt=""></div>
+    <div class="shot s4"><img loading="lazy" src="beauty-ph/ph10.svg" alt=""></div>
+    <div class="shot s5"><img loading="lazy" src="beauty-ph/ph11.svg" alt=""></div>
+    <div class="shot s6"><img loading="lazy" src="beauty-ph/ph12.svg" alt=""></div>
+    <div class="shot s1"><img loading="lazy" src="beauty-ph/ph13.svg" alt=""></div>
+    <div class="shot s2"><img loading="lazy" src="beauty-ph/ph14.svg" alt=""></div>
+    <div class="shot s3"><img loading="lazy" src="beauty-ph/ph15.svg" alt=""></div>
+    <div class="shot s4"><img loading="lazy" src="beauty-ph/ph16.svg" alt=""></div>
+    <div class="shot s5"><img loading="lazy" src="beauty-ph/ph17.svg" alt=""></div>
+    <div class="shot s6"><img loading="lazy" src="beauty-ph/ph18.svg" alt=""></div>
+    <div class="shot s1"><img loading="lazy" src="beauty-ph/ph19.svg" alt=""></div>
+    <div class="shot s2"><img loading="lazy" src="beauty-ph/ph20.svg" alt=""></div>
+
+    <!-- 第二组：与上面完全一致，勿删 -->
+    <div class="shot s1"><img loading="lazy" src="beauty-ph/ph01.svg" alt=""></div>
+    <div class="shot s2"><img loading="lazy" src="beauty-ph/ph02.svg" alt=""></div>
+    <div class="shot s3"><img loading="lazy" src="beauty-ph/ph03.svg" alt=""></div>
+    <div class="shot s4"><img loading="lazy" src="beauty-ph/ph04.svg" alt=""></div>
+    <div class="shot s5"><img loading="lazy" src="beauty-ph/ph05.svg" alt=""></div>
+    <div class="shot s6"><img loading="lazy" src="beauty-ph/ph06.svg" alt=""></div>
+    <div class="shot s1"><img loading="lazy" src="beauty-ph/ph07.svg" alt=""></div>
+    <div class="shot s2"><img loading="lazy" src="beauty-ph/ph08.svg" alt=""></div>
+    <div class="shot s3"><img loading="lazy" src="beauty-ph/ph09.svg" alt=""></div>
+    <div class="shot s4"><img loading="lazy" src="beauty-ph/ph10.svg" alt=""></div>
+    <div class="shot s5"><img loading="lazy" src="beauty-ph/ph11.svg" alt=""></div>
+    <div class="shot s6"><img loading="lazy" src="beauty-ph/ph12.svg" alt=""></div>
+    <div class="shot s1"><img loading="lazy" src="beauty-ph/ph13.svg" alt=""></div>
+    <div class="shot s2"><img loading="lazy" src="beauty-ph/ph14.svg" alt=""></div>
+    <div class="shot s3"><img loading="lazy" src="beauty-ph/ph15.svg" alt=""></div>
+    <div class="shot s4"><img loading="lazy" src="beauty-ph/ph16.svg" alt=""></div>
+    <div class="shot s5"><img loading="lazy" src="beauty-ph/ph17.svg" alt=""></div>
+    <div class="shot s6"><img loading="lazy" src="beauty-ph/ph18.svg" alt=""></div>
+    <div class="shot s1"><img loading="lazy" src="beauty-ph/ph19.svg" alt=""></div>
+    <div class="shot s2"><img loading="lazy" src="beauty-ph/ph20.svg" alt=""></div>
+
+  </div>
+</div>
+
 <!-- 引文 -->
 <div class="quote">
   <p>“Beauty is the promise of happiness.”</p>
@@ -394,14 +445,14 @@
 <script>
   /* ============================================================
      照片横幅：自动滚动 + 手动拖拽 + 无限循环
-     原理：轨道由两组完全相同的照片组成（共 40 张，实为 20 张 ×2）。
+     原理：每条轨道由两组完全相同的照片组成（共 40 张，实为 20 张 ×2）；各行独立滚动。
            位移走到「半条轨道」的宽度时，画面与起点完全一致，
            所以把位移取模减掉这一半，接缝处看不出跳变。
      ============================================================ */
   (function () {
-    const strip = document.querySelector('.strip');
-    const track = document.querySelector('.strip-track');
-    if (!strip || !track) return;
+  document.querySelectorAll('.strip').forEach(function (strip) {
+    const track = strip.querySelector('.strip-track');
+    if (!track) return;
 
     const SPEED = 38;      // 自动滚动速度：像素/秒（向左为负）
     const MAX_V = 2200;    // 拖拽甩出的最大速度，防止飞太快
@@ -475,6 +526,7 @@
       render();
       requestAnimationFrame(tick);
     });
+  });
   })();
 </script>
 
@@ -482,35 +534,43 @@
   /* ============================================================
      单击放大查看：点一下照片弹灯箱，可用 ‹ › / 键盘 ← → 翻看，
      点空白处、✕ 或 Esc 关闭。拖动超过 8px 视为拖拽，不会误触。
+     多行横幅共用同一个灯箱：打开时按点击所在行切换图库。
      ============================================================ */
   (function () {
-    const strip = document.querySelector('.strip');
-    const track = document.querySelector('.strip-track');
     const lb = document.getElementById('lightbox');
     const lbImg = document.getElementById('lbImg');
     const lbCount = document.getElementById('lbCount');
-    if (!strip || !track || !lb) return;
+    if (!lb) return;
 
-    // 只取第一组 20 张，作为灯箱的图库
-    const all = Array.from(track.querySelectorAll('.shot'));
-    const srcs = all.slice(0, 20).map(s => s.querySelector('img').getAttribute('src'));
-    let cur = 0, downShot = null, downX = 0, downY = 0, downT = 0;
+    let srcs = [];        // 当前打开那一行的图库
+    let cur = 0;
 
-    strip.addEventListener('pointerdown', function (e) {
-      downShot = e.target.closest('.shot');
-      downX = e.clientX;
-      downY = e.clientY;
-      downT = performance.now();
-    });
+    document.querySelectorAll('.strip').forEach(function (strip) {
+      const track = strip.querySelector('.strip-track');
+      if (!track) return;
+      const all = Array.from(track.querySelectorAll('.shot'));
+      // 只取第一组（轨道的一半）作为灯箱图库，与第二组复制的照片不重复
+      const group = all.slice(0, Math.ceil(all.length / 2));
+      const mySrcs = group.map(s => s.querySelector('img').getAttribute('src'));
+      let downShot = null, downX = 0, downY = 0, downT = 0;
 
-    strip.addEventListener('pointerup', function (e) {
-      const shot = downShot;      // 按下时命中的照片（拖拽时事件目标会变成 strip，所以提前记住）
-      downShot = null;
-      if (!shot) return;
-      const moved = Math.hypot(e.clientX - downX, e.clientY - downY);
-      const held = performance.now() - downT;
-      if (moved > 8 || held > 600) return;   // 拖拽 / 长按，不放大
-      open(all.indexOf(shot) % srcs.length);
+      strip.addEventListener('pointerdown', function (e) {
+        downShot = e.target.closest('.shot');
+        downX = e.clientX;
+        downY = e.clientY;
+        downT = performance.now();
+      });
+
+      strip.addEventListener('pointerup', function (e) {
+        const shot = downShot;      // 按下时命中的照片（拖拽时事件目标会变成 strip，所以提前记住）
+        downShot = null;
+        if (!shot) return;
+        const moved = Math.hypot(e.clientX - downX, e.clientY - downY);
+        const held = performance.now() - downT;
+        if (moved > 8 || held > 600) return;   // 拖拽 / 长按，不放大
+        srcs = mySrcs;
+        open(all.indexOf(shot) % srcs.length);
+      });
     });
 
     function open(i) {
